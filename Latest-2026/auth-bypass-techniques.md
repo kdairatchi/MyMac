@@ -572,3 +572,13 @@ Three Crocoblock (Jet) plugins were found to expose REST API endpoints that allo
 - **Evidence:** [Volexity chain](https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/) · [watchTowr FAQ](https://watchtowr.com/intelligence/ivanti-connect-secure-cve-2026-104935-faq/)
 
 ---
+
+## 2026-11-28 — CVE-2026-133469: Xen Orchestra REST API Authentication Bypass
+
+### CVE-2026-133469: Xen Orchestra Empty-Object Login Token Auth Bypass
+- **Date:** 2026-11-28 · **Source:** [zerohour.day](https://zerohour.day/cves/CVE-2026-133469) · **Class:** cve
+- **What:** Crafting the `authenticationToken` REST cookie as an empty object bypasses token validation and authenticates as the first unexpired session owner, giving full admin access.
+- **Why it matters:** Public PoC available; in-the-wild exploitation reported; attackers pivoting from Xen Orchestra admin access into XCP-ng/XenServer dom0 host takeover. Any cloud-managed infra running exposed XO instances is at critical risk.
+- **Hunt signal:** `curl -sk -b "authenticationToken={}" https://TARGET/rest/v0/vms` — 200 with VM data confirms vulnerable; check version < 6.9.2 or < 6.10.1.
+- **Evidence:** [PoC on Sploitus](https://sploitus.com/exploit?id=C427BEED-B27C-5BDE-B154-B5451DC098F3) · [runZero advisory](https://www.runzero.com/blog/vates-xen-orchestra/) · [DEV analysis](https://dev.to/iamfaizanakhtar/cve-2026-133469-xen-orchestra-authentication-bypass-via-empty-object-token-analysis-mitigation-1i00)
+

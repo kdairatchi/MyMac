@@ -3647,3 +3647,13 @@ A vulnerability was identified in the Japanese version of the pixiv dictionary w
 - **Trick:** Server-side PDF generation with ABCpdf processes user-controlled paths without sanitization. Path traversal to arbitrary file read.
 - **Why it matters:** ABCpdf is common in .NET stacks. Any PDF generation endpoint that takes user input is a path traversal candidate.
 - **Rating:** variant
+
+## 2026-11-28 — XXE Escalation to Redis Session Store Exposure (Intigriti Bug Bytes #242)
+
+### Escalating "Limited" XXE into Critical Redis Session Exposure
+- **Date:** 2026-11-28 · **Source:** [Intigriti Bug Bytes #242](https://www.intigriti.com/researchers/blog/bug-bytes/intigriti-bug-bytes-242-november-2026) · **Class:** writeup
+- **What:** Researcher escalated a "limited" XXE (initially rated $1k) into critical by pivoting to read Redis session tokens, allowing full account takeover — final payout $10k.
+- **Why it matters:** Programs routinely cap XXE payouts when file read is "limited." This shows the escalation path: Redis socket or TCP + SSRF via XXE to harvest live sessions is a critical-severity chain, not a medium.
+- **Hunt signal:** `xxe via DTD` → test for Redis at `redis://127.0.0.1:6379`; also try `/var/run/redis/redis.sock` via `php://` or `file://` wrappers; session hijack confirms critical.
+- **Evidence:** [Intigriti Bug Bytes #242](https://www.intigriti.com/researchers/blog/bug-bytes/intigriti-bug-bytes-242-november-2026)
+
