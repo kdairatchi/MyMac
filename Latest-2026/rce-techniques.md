@@ -377,3 +377,12 @@ A vulnerability was discovered in the "aws-cdk-lib" NodejsFunction that allowed 
 - **Why it matters:** Affects any backend using Brotli (Node.js, Python brotli, Bun, Envoy); broad cloud-native API surface in bug bounty programs.
 - **Hunt signal:** Send malformed Brotli-compressed body to endpoints advertising `br` in Accept-Encoding; watch for 500s/crashes. Nuclei tag: `CVE-2026-111497`.
 - **Evidence:** [CVSS 9.2 record](https://cipherssecurity.com/cve/CVE-2026-111497/) · CISA KEV added 2026-10-27, fed deadline 2026-11-10 · [BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw/amp/)
+
+## 2026-11-29 — CVE-2026-132165 (Drupal "Fail2Install" Installer RCE)
+
+### CVE-2026-132165 — Drupal Core Installer RCE via Exposed install.php
+- **Date:** 2026-11-29 · **Source:** [cisa.gov](https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog) · **Class:** cve
+- **What:** Unauthenticated attacker reaches exposed `/core/install.php` on a production Drupal site and triggers reinstallation, achieving arbitrary code execution via a fresh admin account or config overwrite.
+- **Why it matters:** CISA KEV 2026-11-24, active exploitation confirmed since 2026-11-19; affects Drupal 10 < 10.6.22, 11.3 < 11.3.22, 11.4 < 11.4.13; all Drupal 8/9 and 10.5.x/11.2.x end-of-life and unpatched. Drupal runs millions of sites including government, media, and SaaS platforms in bounty scope.
+- **Hunt signal:** `curl -sSL -o /dev/null -w "%{http_code}" https://TARGET/core/install.php` — 200 + installer UI = vulnerable; nuclei tag expected at `http/cves/2026/CVE-2026-132165.yaml`
+- **Evidence:** [CISA KEV alert](https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [SOC Prime analysis](https://socprime.com/blog/cve-2026-132165-drupal-fail2install-rce-exploited-in-the-wild/) · [Beazley advisory](https://labs.beazley.security/advisories/BSL-A1253) · CVSS: 9.8 (secondary sources; verify at NVD)
