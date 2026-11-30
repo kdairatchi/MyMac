@@ -3647,3 +3647,13 @@ A vulnerability was identified in the Japanese version of the pixiv dictionary w
 - **Trick:** Server-side PDF generation with ABCpdf processes user-controlled paths without sanitization. Path traversal to arbitrary file read.
 - **Why it matters:** ABCpdf is common in .NET stacks. Any PDF generation endpoint that takes user input is a path traversal candidate.
 - **Rating:** variant
+
+### WordPress Core Updater Race → Pre-Auth RCE PoC (H1 Disclosure Nov 29)
+- **Tags:** `#race-condition` `#toctou` `#rce` `#wordpress` `#preauth`
+- **Severity:** critical · **Hunt:** 4/5 · **Status:** disclosed · **Platform:** H1
+- **Sources:** [redpacketsecurity.com](https://www.redpacketsecurity.com/hackerone-bugbounty-disclosure-wordpress-core-updater-extracted-installer-race-full-pre-authentication-to-rce-poc-umut-bayram/) · CVE: CVE-2026-119977
+- **Trick:** Staging directory created during WordPress core update is predictable and web-accessible; attacker races to drop malicious wp-config.php before atomic rename. Full PoC published Nov 29 as H1 disclosure.
+- **Why it matters:** TOCTOU in install/update flows is a pattern across all CMS and self-update mechanisms — not just WordPress. Any app that extracts + renames during update is a candidate.
+- **Hunt signal for other targets:** Look for predictable temp paths during update flows; `strace`/timing attacks on self-updating apps; probe `/<app>-upgrade-tmp/` or similar naming conventions.
+- **Kill criterion:** Target uses managed/hosted update pipeline outside web root (Kinsta, WP Engine, WordPress.com); no race window accessible via HTTP.
+- **Rating:** technique

@@ -377,3 +377,21 @@ A vulnerability was discovered in the "aws-cdk-lib" NodejsFunction that allowed 
 - **Why it matters:** Affects any backend using Brotli (Node.js, Python brotli, Bun, Envoy); broad cloud-native API surface in bug bounty programs.
 - **Hunt signal:** Send malformed Brotli-compressed body to endpoints advertising `br` in Accept-Encoding; watch for 500s/crashes. Nuclei tag: `CVE-2026-111497`.
 - **Evidence:** [CVSS 9.2 record](https://cipherssecurity.com/cve/CVE-2026-111497/) · CISA KEV added 2026-10-27, fed deadline 2026-11-10 · [BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw/amp/)
+
+## 2026-11-30 — CVE-2026-132165 Drupal Core Site-Installer RCE
+
+### CVE-2026-132165 — Drupal Core Installer Reinitiation (Unauthenticated RCE)
+- **Date:** 2026-11-30 · **Source:** [bleepingcomputer.com](https://bleepingcomputer.com/news/security/drupal-patches-critical-rce-flaw-warns-exploits-may-surface-quickly) · **Class:** cve
+- **What:** Exposed install.php on live Drupal sites allows an unauthenticated attacker to reinitiate the installation routine, overwrite site configuration, and achieve full site takeover / RCE.
+- **Why it matters:** CISA KEV Nov 24, 2026 — confirmed active exploitation; Drupal runs millions of enterprise, gov, and NGO sites; broad bug bounty attack surface.
+- **Hunt signal:** `nuclei -t cve/2026/CVE-2026-132165.yaml -l targets.txt` or manually probe `https://target.tld/install.php` — wizard loading on a live site is a confirmed finding.
+- **Evidence:** [SA-CORE-2026-017](https://www.drupal.org/sa-core-2026-017) · CISA KEV added 2026-11-24, fed deadline 2026-11-27 · [DailySecurityReview](https://dailysecurityreview.com/?p=46019) · [runZero KEV notes](https://www.runzero.com/blog/drupal-core/)
+
+## 2026-11-30 — CVE-2026-40217 LiteLLM Guardrail Sandbox Escape RCE
+
+### CVE-2026-40217 — LiteLLM Remote Code Execution via Bytecode Rewriting
+- **Date:** 2026-11-30 · **Source:** [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2026-40217) · **Class:** cve
+- **What:** LiteLLM through 2026-04-08 allows unauthenticated (or low-privilege) remote attackers to execute arbitrary code via bytecode rewriting at `/guardrails/test_custom_code` — a guardrail sandbox escape.
+- **Why it matters:** CVSS 8.8; CISA KEV Nov 18, 2026; Google TIG confirmed attacker abuse (virtual key → proxy-admin escalation); LiteLLM is widely deployed as an AI API gateway in internal infra and corporate bounty targets.
+- **Hunt signal:** Probe `/guardrails/test_custom_code` with crafted `custom_guardrail_code` parameter; check if LiteLLM version < v1.83.10-stable via `/health` or `/info` endpoint.
+- **Evidence:** [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-40217) · [GHSA advisory](https://advisories.gitlab.com/pypi/litellm/CVE-2026-40217/) · CISA KEV added 2026-11-18, fed deadline 2026-12-02 · [Rescana](https://www.rescana.com/post/litellm-cve-2026-40217-guardrail-sandbox-escape-patch-now)
