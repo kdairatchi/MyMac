@@ -3647,3 +3647,13 @@ A vulnerability was identified in the Japanese version of the pixiv dictionary w
 - **Trick:** Server-side PDF generation with ABCpdf processes user-controlled paths without sanitization. Path traversal to arbitrary file read.
 - **Why it matters:** ABCpdf is common in .NET stacks. Any PDF generation endpoint that takes user input is a path traversal candidate.
 - **Rating:** variant
+
+## 2026-12-01 — Intigriti Bug Bytes #242: XSS innerHTML No-Equals + SSRF Chain
+
+### Intigriti Bug Bytes #242 — XSS without = sign in innerHTML + SSRF chain
+- **Date:** 2026-12-01 · **Source:** [intigriti.com](https://www.intigriti.com/researchers/blog/bug-bytes/intigriti-bug-bytes-242-november-2026) · **Class:** technique
+- **What:** November 2026 digest covers an XSS payload using innerHTML with no equals sign (bypasses WAF rules requiring `=` in sink assignments) and an SSRF chain where AI-assisted triage initially dismissed a "valid but unexploitable" blind SSRF until an out-of-band channel was constructed.
+- **Why it matters:** The innerHTML-no-equals bypass sidesteps a common WAF/CSP rule class; the SSRF lesson is that blind confirmation requires an attacker-controlled interaction server, not just a 500/timeout.
+- **Hunt signal:** `innerHTML` sink without `=`: try `element.innerHTML = \`<img/src onerror=alert\`1\`>\`` and similar template-literal payloads; for blind SSRF always set up a Burp Collaborator/interactsh callback before marking out-of-scope.
+- **Tags:** `#xss` `#ssrf` `#waf-bypass` `#blind-ssrf`
+- **Rating:** generalizable

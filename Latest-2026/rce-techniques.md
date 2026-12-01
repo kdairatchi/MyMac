@@ -2,7 +2,7 @@
 
 > Tracked CVEs and techniques for this class. Updated via daily `refresh-latest` pipeline.
 
-_Last updated: 2026-10-31 · Items: 2_
+_Last updated: 2026-12-01 · Items: 3_
 
 
 ---
@@ -377,3 +377,12 @@ A vulnerability was discovered in the "aws-cdk-lib" NodejsFunction that allowed 
 - **Why it matters:** Affects any backend using Brotli (Node.js, Python brotli, Bun, Envoy); broad cloud-native API surface in bug bounty programs.
 - **Hunt signal:** Send malformed Brotli-compressed body to endpoints advertising `br` in Accept-Encoding; watch for 500s/crashes. Nuclei tag: `CVE-2026-111497`.
 - **Evidence:** [CVSS 9.2 record](https://cipherssecurity.com/cve/CVE-2026-111497/) · CISA KEV added 2026-10-27, fed deadline 2026-11-10 · [BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw/amp/)
+
+## 2026-12-01 — CVE-2026-61500: Rejetto HFS Weak PRNG → Auth Bypass → RCE
+
+### CVE-2026-61500 — Rejetto HTTP File Server Session Cookie Forgery → RCE
+- **Date:** 2026-12-01 · **Source:** [zerohour.day](https://zerohour.day/cves/CVE-2026-61500) · **Class:** cve
+- **What:** Rejetto HFS 3.0.0–3.2.0 derives its session-cookie signing key from Math.random() (CWE-338); an attacker who can observe two server responses can predict the PRNG state, forge an admin session cookie, and achieve unauthenticated RCE.
+- **Why it matters:** CVSS 9.3 (v4) / 9.8 (v3.1); CISA KEV added 2026-11-30 (fed remediation deadline 2026-12-03); actively exploited against Check Point servers per CISA alert; PoC public.
+- **Hunt signal:** Shodan/Censys: `app:"Rejetto HFS" version:3` or `title:"HFS /"` → confirm version 3.0.0–3.2.0 in HTTP header or login page; `nuclei -t cve/2026/CVE-2026-61500.yaml -l <targets>` once template ships.
+- **Evidence:** [CISA KEV alert 2026-11-30](https://www.cisa.gov/news-events/alerts/2026/11/17/cisa-adds-one-known-exploited-vulnerability-catalog) · [SentinelOne advisory](https://www.sentinelone.com/vulnerability-database/cve-2026-61500/) · PoC: PUBLIC — [foxcornlab/hfs-scanner via sploitus](https://sploitus.com/exploit?id=61C4AAA6-F3E3-512A-84EC-27335E9E6961) · Fix: upgrade to HFS 3.2.1+ (3.3.4 latest stable)
