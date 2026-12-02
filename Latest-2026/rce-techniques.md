@@ -377,3 +377,12 @@ A vulnerability was discovered in the "aws-cdk-lib" NodejsFunction that allowed 
 - **Why it matters:** Affects any backend using Brotli (Node.js, Python brotli, Bun, Envoy); broad cloud-native API surface in bug bounty programs.
 - **Hunt signal:** Send malformed Brotli-compressed body to endpoints advertising `br` in Accept-Encoding; watch for 500s/crashes. Nuclei tag: `CVE-2026-111497`.
 - **Evidence:** [CVSS 9.2 record](https://cipherssecurity.com/cve/CVE-2026-111497/) · CISA KEV added 2026-10-27, fed deadline 2026-11-10 · [BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw/amp/)
+
+## 2026-12-02 — CVE-2026-61500: Rejetto HFS Predictable PRNG Session Forgery → RCE
+
+### CVE-2026-61500 — Rejetto HTTP File Server Admin Session Forgery to RCE
+- **Date:** 2026-12-02 · **Source:** [sentinelone.com](https://www.sentinelone.com/vulnerability-database/cve-2026-61500/) · **Class:** cve
+- **What:** HFS 3.0.0–3.2.0 derives session-cookie signing keys from Math.random() (non-CSPRNG) and leaks PRNG outputs to unauthenticated clients during login; attacker forges admin session, then chains to RCE via HFS's built-in server-side JavaScript execution feature.
+- **Why it matters:** CISA KEV added 2026-11-30; federal patch deadline 2026-12-03; GreyNoise saw exploitation from 2026-10-01; HFS instances exposed on internet are a low-friction initial foothold.
+- **Hunt signal:** `shodan search 'HFS 3' http.title:"HFS"` → fingerprint version via UI; test for pre-auth forged cookie using public PoC lab. Nuclei tag: `CVE-2026-61500`.
+- **Evidence:** [SentinelOne DB](https://www.sentinelone.com/vulnerability-database/cve-2026-61500/) · CVSS 9.8 (Critical) · KEV added 2026-11-30 · PoC: PUBLIC [aramosf/CVE-2026-61500](https://github.com/aramosf/CVE-2026-61500) · [BleepingComputer](https://www.bleepingcomputer.com/news/security/rejetto-hfs-servers-now-actively-scanned-for-critical-rce-flaw/)

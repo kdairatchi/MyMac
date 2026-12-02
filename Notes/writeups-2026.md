@@ -3647,3 +3647,12 @@ A vulnerability was identified in the Japanese version of the pixiv dictionary w
 - **Trick:** Server-side PDF generation with ABCpdf processes user-controlled paths without sanitization. Path traversal to arbitrary file read.
 - **Why it matters:** ABCpdf is common in .NET stacks. Any PDF generation endpoint that takes user input is a path traversal candidate.
 - **Rating:** variant
+
+## 2026-12-01 — LinkedIn Advertising Account IDOR ($500)
+
+### LinkedIn Advertising IDOR — Exposed Ad Account Balances and Transactions
+- **Date:** 2026-12-01 · **Source:** [securitycipher.com/bounty-writeups](https://securitycipher.com/bounty-writeups/) · **Class:** writeup
+- **What:** IDOR in LinkedIn's advertising API exposed balance and transaction history of other advertisers' accounts; $500 bounty.
+- **Why it matters:** Advertising/billing APIs consistently skip authorization checks on account-scoped data; same pattern repeated at Meta ($78K, 2026-07), now LinkedIn — high-payout surface.
+- **Hunt signal:** Enumerate `/ads/*/account_id=` or `/advertising/*/` endpoints; swap your account ID for another valid ID; check for balance, campaign, transaction data in response.
+- **Evidence:** [securitycipher.com index](https://securitycipher.com/bounty-writeups/) · H1 LinkedIn program
