@@ -497,3 +497,19 @@ A stored XSS vulnerability was discovered in phpBB 4.0.0-a2-dev. The vulnerabili
 ---
 *Clustered 2 sources for this item.*
 
+
+## 2026-12-03 — Zimbra ZCS Stored XSS Cluster (CVE-2026-137834–137841)
+
+### Zimbra ZCS Stored XSS — printconversations Renderer (CVE-2026-137837, CVSS 9.3)
+- **Date:** 2026-12-03 · **Source:** [strix.ai](https://www.strix.ai/cve/CVE-2026-137837) · **Class:** cve
+- **What:** Stored XSS in ZCS 10.1.0–10.1.22+ Standard HTML print renderer; unencoded Subject injected into printconversations page executes stored JS in victim's browser.
+- **Why it matters:** Enterprise webmail, CVSS 9.3, no public PoC yet — first-mover window on Zimbra-running BB targets.
+- **Hunt signal:** `nuclei -t exposures/technologies/zimbra-detect.yaml` → confirm ZCS 10.x → send email with JS Subject → trigger `/zimbra/h/printconversations` as a second session
+- **Evidence:** [CVE-2026-137837](https://www.strix.ai/cve/CVE-2026-137837) · [CVE-2026-137836](https://www.strix.ai/cve/CVE-2026-137836) · [Rapid7 ZCS tracker](https://github.com/jburgess-r7/zimbra-vulnerability-tracker)
+
+### Zimbra ZCS 2FA Bypass — Origin Validation Error (CVE-2026-137845, CVSS 8.1)
+- **Date:** 2026-12-03 · **Source:** [radar.offseq.com](https://radar.offseq.com/threat/cve-2026-137845-cwe-346-origin-validation-error-in-zimbra-zimbra-collaboration-suite-zcs-23cabef01dad06f3) · **Class:** cve
+- **What:** Exchanges a valid app-specific password for a normal account token, bypassing second-factor auth in ZCS.
+- **Why it matters:** Auth bypass chained with the XSS cluster doubles impact — session hijack without 2FA challenge.
+- **Hunt signal:** `pass — requires auth; test app-specific password exchange endpoint after gaining initial foothold`
+- **Evidence:** [offseq](https://radar.offseq.com/threat/cve-2026-137845-cwe-346-origin-validation-error-in-zimbra-zimbra-collaboration-suite-zcs-23cabef01dad06f3)
