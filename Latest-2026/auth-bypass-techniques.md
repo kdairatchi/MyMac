@@ -572,3 +572,12 @@ Three Crocoblock (Jet) plugins were found to expose REST API endpoints that allo
 - **Evidence:** [Volexity chain](https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/) · [watchTowr FAQ](https://watchtowr.com/intelligence/ivanti-connect-secure-cve-2026-104935-faq/)
 
 ---
+
+## 2026-12-04 — CVE-2026-87887 (Acronis Backup cPanel Incorrect Authorization — CISA KEV)
+
+### CVE-2026-87887: Acronis Backup cPanel/Plesk Incorrect Authorization
+- **Date:** 2026-12-04 · **Source:** [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [Wisevoter](https://wisevoter.com/world/us/2026/12/04/cisa-acronis-backup-plugin-flaw-kev) · **Class:** cve
+- **What:** Incorrect authorization in Acronis Backup plugin for cPanel & WHM (and Plesk extension) lets an unauthenticated or low-privilege attacker gain unauthorized access; actively exploited per CISA.
+- **Why it matters:** CISA KEV added 2026-12-03 (fed deadline 2026-12-17). cPanel/Plesk are present in thousands of shared/managed hosting providers — if any BB program includes hosting management panels this is live-fire scope.
+- **Hunt signal:** Fingerprint cPanel/WHM version → check Acronis Backup plugin build < 1.9.3.1031 (cPanel) or < 1.8.12.659 (Plesk); test authentication bypass at `/api/` endpoints of the plugin; probe for unauth access to backup management endpoints.
+- **Evidence:** [CISA KEV alert 2026-12-03](https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog) · [infocean coverage](https://www.infocean.com/cisa-adds-one-known-exploited-vulnerability-to-catalog-199/) · CVSS: 7.5 (Acronis advisory) · PoC: NONE confirmed public

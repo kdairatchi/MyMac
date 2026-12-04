@@ -377,3 +377,12 @@ A vulnerability was discovered in the "aws-cdk-lib" NodejsFunction that allowed 
 - **Why it matters:** Affects any backend using Brotli (Node.js, Python brotli, Bun, Envoy); broad cloud-native API surface in bug bounty programs.
 - **Hunt signal:** Send malformed Brotli-compressed body to endpoints advertising `br` in Accept-Encoding; watch for 500s/crashes. Nuclei tag: `CVE-2026-111497`.
 - **Evidence:** [CVSS 9.2 record](https://cipherssecurity.com/cve/CVE-2026-111497/) · CISA KEV added 2026-10-27, fed deadline 2026-11-10 · [BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw/amp/)
+
+## 2026-12-04 — CVE-2026-15307 (Django GeoDjango GDALRaster RCE via Spatial Lookups)
+
+### CVE-2026-15307: Django GeoDjango Spatial Lookup RCE / SSRF / File-Write
+- **Date:** 2026-12-04 · **Source:** [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-15307) · [stack.watch](https://stack.watch/vuln/CVE-2026-15307/) · **Class:** cve
+- **What:** GeoDjango spatial lookups pass user-controlled `RasterField` values directly to `GDALRaster()` constructor; enables file-write, SSRF, and potentially RCE on Django 5.2 < 5.2.17 and 6.0 < 6.0.8 — requires staff-level (authenticated) access.
+- **Why it matters:** CVSS 8.7. Any Django app using GeoDjango (`django.contrib.gis`) with staff-accessible views is exposed. Incomplete follow-on fix tracked as CVE-2026-87890 (crafted bytes bypass).
+- **Hunt signal:** Grep target's tech stack for Django 5.2.x or 6.0.x → check `/admin/` for GeoDjango models with RasterField → pass crafted GeoTIFF path as spatial lookup parameter. `nuclei -t cves/2026/CVE-2026-15307.yaml` once template ships.
+- **Evidence:** [RedHat bugzilla 2511095](https://bugzilla.redhat.com/show_bug.cgi?id=2511095) · [Feedly CVSS 8.7](https://feedly.com/cve/CVE-2026-15307) · [Wiz DB](https://www.wiz.io/vulnerability-database/cve/cve-2026-15307) · Fix: 5.2.17 / 6.0.8 · PoC: unconfirmed public
