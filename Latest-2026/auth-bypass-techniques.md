@@ -572,3 +572,12 @@ Three Crocoblock (Jet) plugins were found to expose REST API endpoints that allo
 - **Evidence:** [Volexity chain](https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/) · [watchTowr FAQ](https://watchtowr.com/intelligence/ivanti-connect-secure-cve-2026-104935-faq/)
 
 ---
+
+## 2026-12-05 — CVE-2026-139934: Azure API Management Incorrect Authorization (CISA KEV)
+
+### CVE-2026-139934 — Azure APIM Unauthenticated Admin Operations
+- **Date:** 2026-12-05 · **Source:** [rescana.com](https://www.rescana.com/post/azure-api-management-cve-2026-139934-incorrect-authorization-exploited-rotate-credentials-now) · **Class:** cve
+- **What:** Incorrect authorization (CWE-863) in Azure API Management Classic tiers lets an unauthenticated remote attacker send crafted requests to perform administrative operations, including secrets management.
+- **Why it matters:** CVSS 9.8 Critical. CISA KEV added 2026-12-04 with Dec-7 federal deadline. Actively exploited against energy sector targets. Affects APIM Classic (Developer, Basic, Standard, Premium) — v2 and Consumption tiers not affected. Microsoft-side fix deployed 2026-11-19; customer action is credential rotation, no patch to install.
+- **Hunt signal:** Enumerate `/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.ApiManagement/service/{name}/backends` and similar admin REST endpoints without Bearer token; look for 200 or 500 (vs expected 401) on Classic-tier APIM instances. Check tier via Azure portal or `az apim show --name <name> --resource-group <rg> --query sku.name`.
+- **Evidence:** [rescana.com](https://www.rescana.com/post/azure-api-management-cve-2026-139934-incorrect-authorization-exploited-rotate-credentials-now) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [securityonline](https://securityonline.info/cisa-kev-exploited-flaws-azure-apim-pingidm/) · CVSS 9.8 · KEV: yes (2026-12-04) · PoC: NONE confirmed public

@@ -3647,3 +3647,15 @@ A vulnerability was identified in the Japanese version of the pixiv dictionary w
 - **Trick:** Server-side PDF generation with ABCpdf processes user-controlled paths without sanitization. Path traversal to arbitrary file read.
 - **Why it matters:** ABCpdf is common in .NET stacks. Any PDF generation endpoint that takes user input is a path traversal candidate.
 - **Rating:** variant
+
+---
+
+## 2026-12-05 — "The Bug Bounty Website That Tried to Hack Me" (PortSwigger Research)
+
+### Prompt Injection Embedded in 403 Responses
+- **Tags:** `#prompt-injection` `#llm` `#autonomous-scanner` `#defensive`
+- **Severity:** medium · **Hunt:** 4/5 · **Status:** public research · **Platform:** PortSwigger Research
+- **Sources:** [portswigger.net](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me)
+- **Trick:** A target in scope for a private HackerOne VDP returned a 403 body containing a prompt injection payload crafted to redirect or halt autonomous AI-driven scanners. The researcher noted this is a novel defensive tactic by targets — and a testable finding on programs where attacking researchers' tooling is in-scope.
+- **Why it matters:** As LLM-driven recon tools proliferate, error-page content becomes an attack surface for targets. Sanitize all HTTP response bodies before passing to LLM pipelines. Also: 540% YoY growth in H1 prompt-injection submissions (HackerOne 2026 data) confirms this class is now bounty-worthy at scale.
+- **Rating:** novel

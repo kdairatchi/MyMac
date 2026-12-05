@@ -165,3 +165,12 @@ User: How do I...
 - **CVE-2025-49596** · MCP Inspector RCE via CSRF + prompt injection — browser-to-host RCE chain through malicious MCP tool result
 - **CVE-2025-59536** · Claude Code RCE via `.claude/settings.json` — malicious repo tricks Claude into executing attacker hooks on project open
 - **Indirect prompt injection via documents (Anthropic/Garak research 2024)** · RAG-based assistants are reliably exploitable via attacker-controlled indexed content; trust boundary between retrieval and generation is the key attack surface
+
+## 2026-12-05 — Prompt Injection in HTTP Error Responses (Autonomous Scanner Attack Surface)
+
+### Target-Side Prompt Injection in 403 Responses
+- **Date:** 2026-12-05 · **Source:** [portswigger.net](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me) · **Class:** technique
+- **What:** A bug-bounty target site returned a 403 response body containing a prompt injection payload aimed at redirecting or terminating autonomous AI-driven scanning clients.
+- **Why it matters:** Two-sided finding: (a) if you use LLM-driven recon pipelines, any error/redirect/404 body is now an injection surface — sanitize before feeding to your model; (b) the technique can itself be reported as a vulnerability on programs that prohibit attacking security researchers' tooling.
+- **Hunt signal:** `grep -ri "ignore previous\|disregard\|you are an AI\|stop scanning\|assistant:" response_bodies/` after spidering a target. Flag any 4xx/5xx body containing LLM directive patterns as a potential finding.
+- **Evidence:** [portswigger.net/research](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me) · technique | defensive + offensive
