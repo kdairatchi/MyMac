@@ -572,3 +572,14 @@ Three Crocoblock (Jet) plugins were found to expose REST API endpoints that allo
 - **Evidence:** [Volexity chain](https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/) · [watchTowr FAQ](https://watchtowr.com/intelligence/ivanti-connect-secure-cve-2026-104935-faq/)
 
 ---
+
+## 2026-12-06 — Azure API Management Incorrect Authorization (CVE-2026-139934)
+
+### CVE-2026-139934 — Microsoft Azure APIM Classic Unauthenticated Admin Access
+- **Date:** 2026-12-06 · **Source:** [cvebrief.com](https://cvebrief.com/cve/cve-2026-139934/) · **Class:** cve
+- **What:** Unauthenticated attacker sends crafted requests to Azure API Management Classic management endpoints and executes admin operations including reading/rotating secrets and subscription keys.
+- **Why it matters:** CISA KEV Dec 4, CVSS 9.8; federal agencies have Dec 7 deadline; Classic-tier APIM is common in enterprise cloud — any org using it should assume credential compromise during exploitation window.
+- **Hunt signal:** Enumerate Azure APIM Classic endpoints via `https://management.azure.com/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.ApiManagement/service/{name}/` — test unauthenticated management requests; rotate all named values, subscription keys, and tokens regardless.
+- **Evidence:** [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139934) · [Sophos advisory](https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m919khyb15rw9ggf9f8hfdx2) · [Rescana analysis](https://www.rescana.com/post/azure-api-management-cve-2026-139934-incorrect-authorization-exploited-rotate-credentials-now)
+
+---

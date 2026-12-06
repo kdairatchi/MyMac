@@ -3647,3 +3647,7 @@ A vulnerability was identified in the Japanese version of the pixiv dictionary w
 - **Trick:** Server-side PDF generation with ABCpdf processes user-controlled paths without sanitization. Path traversal to arbitrary file read.
 - **Why it matters:** ABCpdf is common in .NET stacks. Any PDF generation endpoint that takes user input is a path traversal candidate.
 - **Rating:** variant
+
+---
+
+**$500 Bounty: LinkedIn IDOR Exposed Advertising Account Balances** · `#idor #api` · medium — Campaign Manager API lacked per-object authorization; iterating account IDs exposed ad wallet balances and transactions. Hunt: enumerate ads/billing API endpoints, replay with second session swapping account IDs. [Writeup](https://meetcyber.net/500-bounty-a-linkedin-idor-that-exposed-advertising-account-balances-and-transaction-history-ccb3829b5771)
