@@ -572,3 +572,12 @@ Three Crocoblock (Jet) plugins were found to expose REST API endpoints that allo
 - **Evidence:** [Volexity chain](https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/) · [watchTowr FAQ](https://watchtowr.com/intelligence/ivanti-connect-secure-cve-2026-104935-faq/)
 
 ---
+
+## 2026-12-07 — CVE-2026-139934: Azure API Management Classic Unauthorized Admin Operations
+
+### CVE-2026-139934 — Azure APIM Classic Auth Bypass
+- **Date:** 2026-12-07 · **Source:** [securityonline.info](https://securityonline.info/cve-watchtower/cve-2026-139934/) · **Class:** cve
+- **What:** Incorrect authorization in Azure API Management Classic (Developer/Basic/Standard/Premium tiers) lets an unauthenticated remote attacker perform arbitrary administrative operations on the management plane.
+- **Why it matters:** CVSS 9.8, KEV-listed Dec 4, confirmed active exploitation in energy sector — API credentials and Key Vault secrets exposed; no auto-invalidation on patch, rotation required.
+- **Hunt signal:** Probe APIM Classic management endpoint unauthenticated — compare HTTP response codes with and without valid Bearer; delta indicates unprotected admin path. `curl -s -o /dev/null -w "%{http_code}" https://<apim-name>.management.azure-api.net/subscriptions/<id>/...`
+- **Evidence:** [BleepingComputer](https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/) · [CISA KEV alert](https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-azure-apim-classic-secret-theft-20261124-c/)
