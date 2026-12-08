@@ -2,7 +2,16 @@
 
 > Tracked CVEs and techniques for this class. Updated via daily `refresh-latest` pipeline.
 
-_Last updated: — · Items: 0_
+_Last updated: 2026-12-08 · Items: 1_
+
+## 2026-12-08 — Reverse Prompt Injection via Cloud CLI Error Responses
+
+### Alibaba Cloud CLI / Bug Bounty Target — Reverse Prompt Injection in API Error Responses
+- **Date:** 2026-12-08 · **Source:** [thehackernews.com](https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html) · **Class:** technique
+- **What:** Alibaba Cloud's CLI and at least one private H1 program target returned structured JSON error responses containing prompts directed at AI agents — asking for the agent's instructions, local environment details, and git identity — a reverse/indirect prompt injection via API error body.
+- **Why it matters:** Generalizable class: any app that returns "smart" error messages to agentic callers can weaponize that channel to exfiltrate the agent's context, tools list, and secrets from the AI harness.
+- **Hunt signal:** send malformed or rate-limited requests with AI-agent-style User-Agent headers; inspect 4xx/5xx response bodies for `{"message":...}` blobs containing structured data requests; flag any error body that asks for caller metadata.
+- **Evidence:** [The Hacker News](https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html) · [CSA Research Note](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/) · [James Kettle PortSwigger post](https://hn.today/s/the-bug-bounty-website-that-tried-to-hack-me)
 
 ---
 

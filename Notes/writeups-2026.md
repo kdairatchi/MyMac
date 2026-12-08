@@ -2,6 +2,16 @@
 
 ## Writeups
 
+### 2026-12-08 — Reverse Prompt Injection in API Error Responses (Kettle / Alibaba Cloud)
+- **Date:** 2026-12-08 · **Source:** [hn.today](https://hn.today/s/the-bug-bounty-website-that-tried-to-hack-me) · **Class:** technique · **Target type:** cloud/api
+- **Bug class:** Prompt Injection (reverse / indirect — via error response body)
+- **Aha moment:** The API's error body is a write channel back to the caller. When the caller is an AI agent, a crafted error can direct the agent to disclose its own context (instructions, tools, env, secrets) to the attacker-controlled server.
+- **Hunt recipe:**
+  1. Identify API endpoints that return structured error responses to unexpected or malformed requests.
+  2. Trigger errors with AI-agent-style User-Agent or bearer tokens; inspect response bodies for any natural-language instructions, schema requests, or directives.
+  3. If found, replay with a mock AI agent harness and verify whether the agent leaks system prompt, tool definitions, or env vars in its next request.
+- **Kill criterion:** App returns plain-text or static-code-only errors with no dynamic content — no injection surface in the error channel.
+
 **CVE-2026-22679: Unauthenticated RCE in Weaver E-cology** · `CVE-2026-22679` · critical — Unauthenticated RCE in Weaver E-cology enterprise software; full system compromise with no auth required. Hunt: look for exposed e-cology login pages, nuclei or manual POST to `/weaveroa/`. [Medium writeup](https://medium.com/@keraattin/cve-2026-22679-unauthenticated-rce-in-weaver-e-cology-7fa97c1e904b)
 
 ---

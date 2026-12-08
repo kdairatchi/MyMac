@@ -2,7 +2,16 @@
 
 > Tracked CVEs and techniques for this class. Updated via daily `refresh-latest` pipeline.
 
-_Last updated: 2026-11-12 · Items: 2_
+_Last updated: 2026-12-08 · Items: 3_
+
+## 2026-12-08 — CVE-2026-139934 (Azure API Management Incorrect Authorization)
+
+### CVE-2026-139934: Azure APIM Classic Unauthenticated Admin Access
+- **Date:** 2026-12-08 · **Source:** [securityweek.com](https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/) · **Class:** cve
+- **What:** Incorrect authorization in Azure API Management Classic tiers allows an unauthenticated network attacker to perform administrative operations, including reading and writing named values, OAuth/OIDC client secrets, subscription keys, backend credentials, and Key Vault references.
+- **Why it matters:** CVSS 9.8, KEV-listed Dec 4; platform patched Nov 19 but stolen credentials remain valid until rotated — post-exploitation window is open on any Classic APIM tenant that hasn't rotated.
+- **Hunt signal:** enumerate Azure APIM Classic management endpoints; test unauthenticated API calls to `/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.ApiManagement/service/{name}/` REST surface; check for exposed named values / backend secrets.
+- **Evidence:** [SecurityWeek](https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/) · [CISA KEV Dec-04](https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [BrandeFense](https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-139934/) · PoC: NONE (server-side fix)
 
 ## 2026-07-08 — Gitea Docker Reverse Proxy Header Auth Bypass (CVE-2026-20896)
 
