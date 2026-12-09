@@ -2,7 +2,18 @@
 
 > Tracked CVEs and techniques for this class. Updated via daily `refresh-latest` pipeline.
 
-_Last updated: 2026-11-12 · Items: 2_
+_Last updated: 2026-12-09 · Items: 3_
+
+## 2026-12-09 — Azure API Management Classic Incorrect Authorization (CVE-2026-139934)
+
+### Azure APIM Classic: Unauthenticated Admin Access to Secrets/Keys
+- **Date:** 2026-12-09 · **Source:** [thehackernews.com](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html) · **Class:** cve
+- **What:** CVE-2026-139934 (CVSS 9.8, CWE-863) in Azure API Management Classic tiers (Developer, Basic, Standard, Premium) allows unauthenticated remote attacker to perform admin-level operations including reading/exfiltrating stored secrets, named values, and subscription keys. v2 and Consumption tiers not affected.
+- **Why it matters:** KEV added 2026-12-04, actively exploited (Norway NSM confirmed credential theft in the wild). Microsoft patched platform Nov 19 — but previously exposed credentials remain valid until rotated, so the attack window is still open.
+- **Hunt signal:** `az apim list --query "[?sku.name!='Consumption' && sku.name!='Standard_v2' && sku.name!='Basic_v2']"` — enumerate Classic-tier instances; probe management endpoints for auth bypass; check for unrotated namedValues/subscriptionKeys post-Nov-19.
+- **Evidence:** [SecurityWeek](https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/) · [THN](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html) · [cvebrief](https://cvebrief.com/cve/cve-2026-139934/) · [DailyCSO KEV](https://www.dailyciso.com/kev/2026-12)
+
+---
 
 ## 2026-07-08 — Gitea Docker Reverse Proxy Header Auth Bypass (CVE-2026-20896)
 
