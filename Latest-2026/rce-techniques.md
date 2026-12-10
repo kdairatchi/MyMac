@@ -2,7 +2,16 @@
 
 > Tracked CVEs and techniques for this class. Updated via daily `refresh-latest` pipeline.
 
-_Last updated: 2026-10-31 · Items: 2_
+_Last updated: 2026-12-10 · Items: 3_
+
+## 2026-12-10 — CVE-2026-142748 (NemesIIS): Unauthenticated RCE in Microsoft IIS + ASP.NET Framework
+
+### CVE-2026-142748 — NemesIIS Unauthenticated RCE in IIS / ASP.NET Framework
+- **Date:** 2026-12-10 · **Source:** [bleepingcomputer.com](https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/) · **Class:** cve
+- **What:** Unauthenticated remote code execution in Microsoft IIS + ASP.NET Framework via machine key abuse; a single crafted GET request triggers VB.NET injection on stock IIS installs running .NET Framework 3.5 or 4.6.2–4.8.1. .NET 5+ / Core not affected.
+- **Why it matters:** CISA KEV added Dec 9, 2026; mass exploitation confirmed within hours of disclosure (~400 servers in Huntress telemetry); high bounty potential on any enterprise target still running classic ASP.NET on IIS.
+- **Hunt signal:** Check `X-Powered-By: ASP.NET` or `X-AspNet-Version` headers; version < .NET Framework 4.8.2 (pre-Dec-2026 patch) is a potential flag for program impact — report version + exposure, do not exploit live targets. Nuclei tag: `CVE-2026-142748`.
+- **Evidence:** [Arctic Wolf deep-dive](https://arcticwolf.com/resources/blog/nemesiis-cve-2026-142748-unauthenticated-remote-code-execution-in-asp-net-on-net-framework-exploited/) · [PoC PUBLIC](https://github.com/dinosn/CVE-2026-142748) · CISA KEV added 2026-12-09 · CVSS 9.8 · [Tenable FAQ](https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework)
 
 
 ---

@@ -2,6 +2,14 @@
 
 ## Writeups
 
+### 2026-12-10 — CORS Misconfiguration: Origin Reflection + Credentialed Requests (hacklido.com)
+- **Tags:** `#cors` `#origin-reflection` `#credential-leak`
+- **Severity:** high · **Hunt:** 4/5 · **Status:** public writeup · **Platform:** general
+- **Sources:** [hacklido.com](https://hacklido.com/blog/1787-cors-misconfiguration-one-header-any-origin)
+- **Trick:** Server reflects arbitrary `Origin` header back in `Access-Control-Allow-Origin` and pairs it with `Access-Control-Allow-Credentials: true`; any attacker-controlled origin can then read authenticated API responses cross-domain.
+- **Why it matters:** Origin reflection CORS is in almost every enterprise API; detection is a single header probe — fast, low-noise, frequently in scope and triaged at high/critical.
+- **Rating:** variant
+
 **CVE-2026-22679: Unauthenticated RCE in Weaver E-cology** · `CVE-2026-22679` · critical — Unauthenticated RCE in Weaver E-cology enterprise software; full system compromise with no auth required. Hunt: look for exposed e-cology login pages, nuclei or manual POST to `/weaveroa/`. [Medium writeup](https://medium.com/@keraattin/cve-2026-22679-unauthenticated-rce-in-weaver-e-cology-7fa97c1e904b)
 
 ---
