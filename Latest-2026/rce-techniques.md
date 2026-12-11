@@ -377,3 +377,12 @@ A vulnerability was discovered in the "aws-cdk-lib" NodejsFunction that allowed 
 - **Why it matters:** Affects any backend using Brotli (Node.js, Python brotli, Bun, Envoy); broad cloud-native API surface in bug bounty programs.
 - **Hunt signal:** Send malformed Brotli-compressed body to endpoints advertising `br` in Accept-Encoding; watch for 500s/crashes. Nuclei tag: `CVE-2026-111497`.
 - **Evidence:** [CVSS 9.2 record](https://cipherssecurity.com/cve/CVE-2026-111497/) · CISA KEV added 2026-10-27, fed deadline 2026-11-10 · [BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw/amp/)
+
+## 2026-12-11 — CVE-2026-142748 (NemesIIS: Pre-Auth RCE in Microsoft IIS/ASP.NET)
+
+### CVE-2026-142748: NemesIIS — Unauthenticated Code Injection → RCE in ASP.NET
+- **Date:** 2026-12-11 · **Source:** [watchtowr.com](https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748/) · **Class:** cve
+- **What:** Code injection (CWE-94) in classic ASP.NET on .NET Framework 3.5 and 4.6.2–4.8.1; unauthenticated attacker sends crafted request to IIS, achieves RCE without credentials.
+- **Why it matters:** CVSS 9.8, CISA KEV added 2026-12-09 (fed deadline 2026-12-12), in-wild exploitation confirmed by GreyNoise and Previdian. Modern ASP.NET Core unaffected; classic .NET Framework web apps across enterprise + cloud-hosted SaaS are exposed.
+- **Hunt signal:** Fingerprint `X-Powered-By: ASP.NET` or `X-AspNet-Version` headers on targets; `nuclei -t cves/2026/CVE-2026-142748.yaml`; check `/aspnet_client/` exposure as ASP.NET indicator. PoC marker returns detectable string in response body per TrustedSec.
+- **Evidence:** [watchTowr analysis](https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748/) · [Tenable FAQ](https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework) · [Qualys patch guide](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now) · CISA KEV 2026-12-09 · CVSS 9.8 · PoC: PUBLIC
