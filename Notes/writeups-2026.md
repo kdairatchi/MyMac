@@ -3647,3 +3647,13 @@ A vulnerability was identified in the Japanese version of the pixiv dictionary w
 - **Trick:** Server-side PDF generation with ABCpdf processes user-controlled paths without sanitization. Path traversal to arbitrary file read.
 - **Why it matters:** ABCpdf is common in .NET stacks. Any PDF generation endpoint that takes user input is a path traversal candidate.
 - **Rating:** variant
+
+## 2026-12-12 — IDOR + DOM Clobbering + DOMPurify 3.0.9 Bypass → XSS (Intigriti CTF Chain)
+
+### How I Chained Three Bugs to XSS an Intigriti CTF — IDOR + DOM Clobbering + DOMPurify Bypass
+- **Tags:** `#idor` `#xss` `#dompurify` `#dom-clobbering` `#ctf`
+- **Severity:** high · **Hunt:** 4/5 · **Status:** disclosed · **Platform:** Intigriti CTF
+- **Sources:** [prateekpulastya.medium.com](https://prateekpulastya.medium.com/how-i-chained-three-bugs-to-xss-an-intigriti-ctf-idor-dom-clobbering-dompurify-3-0-9-bypass-25b74fc7afc7)
+- **Trick:** Sequential-ID IDOR granted access to another user's document; DOM clobbering in the document title poisoned a trusted variable; DOMPurify 3.0.9 didn't block the clobbering vector, allowing XSS execution.
+- **Why it matters:** Self-only XSS becomes multi-user via IDOR. DOMPurify version pinning on one app object can still be bypassed via clobbering. Chain is generalizable to any doc/note-sharing feature.
+- **Rating:** novel technique

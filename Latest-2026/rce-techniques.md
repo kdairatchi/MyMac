@@ -2,7 +2,7 @@
 
 > Tracked CVEs and techniques for this class. Updated via daily `refresh-latest` pipeline.
 
-_Last updated: 2026-10-31 · Items: 2_
+_Last updated: 2026-12-12 · Items: 4_
 
 
 ---
@@ -377,3 +377,21 @@ A vulnerability was discovered in the "aws-cdk-lib" NodejsFunction that allowed 
 - **Why it matters:** Affects any backend using Brotli (Node.js, Python brotli, Bun, Envoy); broad cloud-native API surface in bug bounty programs.
 - **Hunt signal:** Send malformed Brotli-compressed body to endpoints advertising `br` in Accept-Encoding; watch for 500s/crashes. Nuclei tag: `CVE-2026-111497`.
 - **Evidence:** [CVSS 9.2 record](https://cipherssecurity.com/cve/CVE-2026-111497/) · CISA KEV added 2026-10-27, fed deadline 2026-11-10 · [BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw/amp/)
+
+## 2026-12-12 — CVE-2026-142748: NemesIIS Unauthenticated RCE in Microsoft IIS / ASP.NET
+
+### CVE-2026-142748 — NemesIIS Pre-Auth RCE on IIS + ASP.NET Framework
+- **Date:** 2026-12-12 · **Source:** [thehackernews.com](https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html) · **Class:** cve
+- **What:** Pre-authentication RCE in classic ASP.NET on IIS via a single crafted HTTP request; affects .NET Framework 3.5–4.8.1 on all current Windows Server versions. CVSS 9.8.
+- **Why it matters:** Broad enterprise and cloud-hosted IIS surface; CISA KEV added 2026-12-09; ransomware deployment attempts already observed in the wild per Bitdefender telemetry.
+- **Hunt signal:** `X-Powered-By: ASP.NET` header on target + confirm .NET Framework ≤ 4.8.1 (error pages leak version). Nuclei tag: `CVE-2026-142748`. Check MSRC advisory for unpatched status.
+- **Evidence:** [CISA KEV alert](https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-aspnet-and-net-framework-require-immediate-patching) · [Bitdefender advisory](https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748) · [Bleeping Computer](https://bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks) · PoC: PUBLIC (VulnCheck + multiple researchers)
+
+## 2026-12-12 — CVE-2026-139934: Azure API Management Authorization Bypass
+
+### CVE-2026-139934 — Azure API Management Classic Unauthenticated Admin Actions
+- **Date:** 2026-12-12 · **Source:** [gbhackers.com](https://gbhackers.com/cisa-warns-of-microsoft-azure-api-management-vulnerability/) · **Class:** cve
+- **What:** Authorization flaw (CWE-863) in Azure API Management Classic instances allows unauthenticated remote attackers to perform administrative actions. CVSS 9.8.
+- **Why it matters:** Direct bounty surface — most cloud/SaaS programs run APIM; CISA KEV added 2026-12-04; Classic (non-v2) instances affected, unpatched deployments exposed.
+- **Hunt signal:** Enumerate `/apis`, `/subscriptions`, `/users` endpoints on `<name>.azure-api.net` without auth; look for 200 responses that should require an API key or bearer token.
+- **Evidence:** [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [GBHackers](https://gbhackers.com/cisa-warns-of-microsoft-azure-api-management-vulnerability/) · PoC: PRIVATE (researcher-only as of 2026-12-12)
