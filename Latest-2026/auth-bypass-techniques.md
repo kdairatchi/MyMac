@@ -2,7 +2,16 @@
 
 > Tracked CVEs and techniques for this class. Updated via daily `refresh-latest` pipeline.
 
-_Last updated: 2026-11-12 · Items: 2_
+_Last updated: 2026-12-13 · Items: 3_
+
+## 2026-12-13 — CVE-2026-139934: Azure API Management Incorrect Authorization
+
+### CVE-2026-139934 — Azure APIM Classic Unauthenticated Admin Access
+- **Date:** 2026-12-13 · **Source:** [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · **Class:** cve
+- **What:** Unauthenticated attacker sends crafted requests to Azure APIM Classic management API → unauthorized admin operations including secrets read/modify (CWE-863).
+- **Why it matters:** CVSS 9.8, actively exploited, in KEV since 2026-12-04; Microsoft's server-side fix does NOT rotate previously exposed credentials — secrets remain live until admins act.
+- **Hunt signal:** Probe APIM Classic management REST endpoints (`/subscriptions/`, `/apis/`, `/users/`) without auth; check if `Enable Management REST API` is still enabled on target's APIM Classic instance.
+- **Evidence:** [CISA KEV entry via ZeroHour](https://zerohour.day/item/bda1357c45e70be7faf82db129b071299b4a0cbc) · [Gurucul analysis](https://gurucul.com/blog/cve-2026-139934-incorrect-authorization-in-azure-api-management/) · PoC: PRIVATE (no public exploit confirmed)
 
 ## 2026-07-08 — Gitea Docker Reverse Proxy Header Auth Bypass (CVE-2026-20896)
 
