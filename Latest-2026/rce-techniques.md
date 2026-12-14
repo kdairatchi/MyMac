@@ -377,3 +377,12 @@ A vulnerability was discovered in the "aws-cdk-lib" NodejsFunction that allowed 
 - **Why it matters:** Affects any backend using Brotli (Node.js, Python brotli, Bun, Envoy); broad cloud-native API surface in bug bounty programs.
 - **Hunt signal:** Send malformed Brotli-compressed body to endpoints advertising `br` in Accept-Encoding; watch for 500s/crashes. Nuclei tag: `CVE-2026-111497`.
 - **Evidence:** [CVSS 9.2 record](https://cipherssecurity.com/cve/CVE-2026-111497/) · CISA KEV added 2026-10-27, fed deadline 2026-11-10 · [BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw/amp/)
+
+## 2026-12-14 — CVE-2026-142748 NemesIIS: Unauthenticated RCE in ASP.NET/IIS
+
+### CVE-2026-142748 — NemesIIS Pre-Auth RCE in Classic ASP.NET on .NET Framework
+- **Date:** 2026-12-14 · **Source:** [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/) · **Class:** cve
+- **What:** A flaw in the ASP.NET dynamic compilation process on .NET Framework 3.5–4.8.1 allows an unauthenticated attacker to execute code on IIS with a single HTTP request; does NOT affect ASP.NET Core or .NET 5+.
+- **Why it matters:** CVSS 9.8; CISA KEV-listed 2026-12-09; mass exploitation (2,200+ hosts) reported within 48h of disclosure; any .NET Framework web app on IIS is in scope — common in enterprise SaaS and government targets.
+- **Hunt signal:** `nuclei -t cves/2026/CVE-2026-142748.yaml`; check `X-Powered-By: ASP.NET` + `X-AspNet-Version: 4.x` headers; confirm .NET Framework (not Core) via error page fingerprint. Kill criterion: target serves `X-AspNetMvc-Version` referencing .NET 5+ or Core → not vulnerable.
+- **Evidence:** [Palo Alto Unit42](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/) · [CISA advisory 2026-12-10](https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching) · [Invicti PoC analysis](https://www.invicti.com/blog/web-security/nemesiis-cve-2026-142748-asp-net-rce-vulnerability) · PoC: PUBLIC (Invicti confirmed)

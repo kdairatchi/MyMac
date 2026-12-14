@@ -572,3 +572,12 @@ Three Crocoblock (Jet) plugins were found to expose REST API endpoints that allo
 - **Evidence:** [Volexity chain](https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/) · [watchTowr FAQ](https://watchtowr.com/intelligence/ivanti-connect-secure-cve-2026-104935-faq/)
 
 ---
+
+## 2026-12-14 — CVE-2026-136858 JetBrains TeamCity Unauthenticated Build Agent Hijack
+
+### CVE-2026-136858 — TeamCity On-Prem Auth Bypass: Impersonate Build Agents, Steal Secrets
+- **Date:** 2026-12-14 · **Source:** [helpnetsecurity.com](https://helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed) · **Class:** cve
+- **What:** Unauthenticated attackers can impersonate legitimate build agents in JetBrains TeamCity On-Premises (all versions), grab stored CI/CD secrets (tokens, creds, deploy keys), and execute arbitrary build steps.
+- **Why it matters:** CVSS 9.1; CISA KEV-listed 2026-12-10; CI/CD compromise enables supply-chain pivot — credentials exfiltrated from build agents often include cloud provider keys and signing certificates. Bug bounty programs that expose self-hosted TeamCity (dev/infra portals) are in scope.
+- **Hunt signal:** `nuclei -t cves/2026/CVE-2026-136858.yaml`; fingerprint with `curl https://TARGET/login.html` for `TeamCity` title; check version via `/app/rest/server` JSON — patch versions 2026.1.7, 2026.2.3, 2026.3+ are safe. Cloud TeamCity not affected.
+- **Evidence:** [Help Net Security](https://helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed) · [CISA KEV add](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog) · [Corgea research](https://corgea.com/research/cve-2026-136858-teamcity-build-agent-takeover-exploited-december-2026/)
