@@ -3647,3 +3647,17 @@ A vulnerability was identified in the Japanese version of the pixiv dictionary w
 - **Trick:** Server-side PDF generation with ABCpdf processes user-controlled paths without sanitization. Path traversal to arbitrary file read.
 - **Why it matters:** ABCpdf is common in .NET stacks. Any PDF generation endpoint that takes user input is a path traversal candidate.
 - **Rating:** variant
+
+---
+
+## 2026-12-01 — H1 #4133874: IPv4-Compatible IPv6 SSRF Allowlist Bypass (HackerOne Security)
+
+### IPv6-Mapped Address SSRF Filter Bypass — HackerOne internal Ruby gem
+- **Tags:** `#ssrf` `#ipv6` `#filter-bypass` `#allowlist`
+- **Severity:** low · **Payout:** $200 · **Status:** disclosed · **Platform:** H1
+- **Sources:** [HackerOne report #4133874](https://hackerone.com/reports/4133874)
+- **Trick:** A Ruby gem used by HackerOne to block private IP ranges checked only IPv4 literal addresses. IPv4-compatible IPv6 form `::ffff:169.254.169.254` (or similar `::ffff:a.b.c.d` encoding) was not evaluated, bypassing the blocklist entirely.
+- **Why it matters:** Any SSRF filter that validates IPv4 literals but doesn't normalize IPv6-mapped IPv4 addresses is bypassable. Affects Java, Ruby, Python, Go stacks where `socket.getaddrinfo` resolves `::ffff:x.x.x.x` to the underlying IPv4.
+- **Hunt recipe:** 1) Find an SSRF-adjacent input (webhook URLs, image fetchers, PDF renderers, integrations). 2) Baseline with `http://169.254.169.254/latest/meta-data/` — blocked? 3) Try `http://[::ffff:169.254.169.254]/latest/meta-data/` and `http://[::ffff:a9fe:a9fe]/latest/meta-data/` — a 200 or non-identical response = filter miss.
+- **Kill criterion:** If the target normalizes all URLs through a DNS resolver before the allowlist check (i.e., resolves then compares IPs), this bypass fails — confirm by checking if the app validates post-resolution.
+- **Rating:** generalizable

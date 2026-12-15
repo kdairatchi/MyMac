@@ -572,3 +572,14 @@ Three Crocoblock (Jet) plugins were found to expose REST API endpoints that allo
 - **Evidence:** [Volexity chain](https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/) · [watchTowr FAQ](https://watchtowr.com/intelligence/ivanti-connect-secure-cve-2026-104935-faq/)
 
 ---
+
+## 2026-12-15 — CVE-2026-139934: Azure API Management Classic Tiers — Unauthenticated EoP
+
+### Azure API Management Incorrect Authorization (CVE-2026-139934)
+- **Date:** 2026-12-15 · **Source:** [action1.com](https://www.action1.com/vulnerabilities/cve-2026-139934/) · **Class:** cve
+- **What:** Incorrect authorization (CWE-863) in Azure API Management Classic (Developer, Basic, Standard, Premium) tiers allows an unauthenticated network attacker to escalate privileges and access/rotate all secrets stored in APIM — API keys, backend credentials, Key Vault references.
+- **Why it matters:** CVSS 9.8; added CISA KEV 2026-12-04 (federal deadline 2026-12-07); no patch — remediation is credential rotation; any enterprise target hosting APIs on Azure Classic APIM tiers is affected.
+- **Hunt signal:** Enumerate targets via `amass enum -d TARGET | grep apim`; check if management endpoint `https://management.azure.com/subscriptions/{id}/resourceGroups/{rg}/providers/Microsoft.ApiManagement/service/{name}` returns 200 unauthed; tier check via `az apim show --name NAME --resource-group RG --query sku.name`
+- **Evidence:** [CISA alert](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-one-known-exploited-vulnerability-catalog) · [action1 CVE detail](https://www.action1.com/vulnerabilities/cve-2026-139934/) · [rescana advisory](https://www.rescana.com/post/azure-api-management-cve-2026-139934-incorrect-authorization-exploited-rotate-credentials-now) · NVD CVSS 9.8
+
+---
